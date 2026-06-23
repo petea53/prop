@@ -1,0 +1,177 @@
+
+<style>
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.dash-header{padding:20px 0 16px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:20px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.kpi-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:14px 16px}
+.kpi-label{font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.07em;margin:0 0 5px}
+.kpi-value{font-size:20px;font-weight:500;color:var(--color-text-primary);margin:0 0 3px}
+.kpi-sub{font-size:10px;color:var(--color-text-tertiary);margin:0}
+.chart-box{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:18px 20px}
+.chart-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin:0 0 3px}
+.chart-sub{font-size:11px;color:var(--color-text-secondary);margin:0 0 12px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.section-gap{margin-bottom:18px}
+.legend-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--color-text-secondary)}
+.leg-sq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.warn-tag{display:inline-flex;align-items:center;gap:5px;background:#fef2f2;color:#991b1b;font-size:11px;padding:4px 10px;border-radius:4px;margin-bottom:10px;border:0.5px solid #fecaca}
+.tog-row{display:flex;gap:6px;margin-bottom:10px}
+.tog-btn{padding:3px 11px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);font-size:11px;cursor:pointer}
+.tog-btn.active{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
+.ig-row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.ig-label{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.ig-meta{font-size:10px;color:var(--color-text-secondary);float:right}
+</style>
+
+<h2 class="sr-only">Thailand property development sector bond market analysis — 55 companies, 445 bonds, THB 398.7 billion outstanding value</h2>
+
+<div class="dash-header">
+  <p style="font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.08em;margin:0 0 4px">ThaiBMA Bond Market Analysis</p>
+  <h3 style="font-size:18px;font-weight:500;color:var(--color-text-primary);margin:0 0 3px">Property development sector — bond market overview</h3>
+  <p style="font-size:11px;color:var(--color-text-tertiary);margin:0">55 companies · 445 bonds · Source: ThaiBMA</p>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card"><p class="kpi-label">Property bonds</p><p class="kpi-value">445</p><p class="kpi-sub">of 1,930 total market bonds</p></div>
+  <div class="kpi-card"><p class="kpi-label">Share by count</p><p class="kpi-value">23.1%</p><p class="kpi-sub">of all bonds in the market</p></div>
+  <div class="kpi-card"><p class="kpi-label">Total outstanding</p><p class="kpi-value">THB 398.7B</p><p class="kpi-sub">across 55 property companies</p></div>
+  <div class="kpi-card"><p class="kpi-label">Share by value</p><p class="kpi-value">9.6%</p><p class="kpi-sub">of total market (THB 4.14T)</p></div>
+</div>
+
+<div class="two-col section-gap">
+  <div class="chart-box">
+    <p class="chart-title">Market share by bond count</p>
+    <p class="chart-sub">Property sector vs. rest of market</p>
+    <div style="position:relative;width:100%;height:190px"><canvas id="countDonut" role="img" aria-label="Donut chart: Property sector 445 bonds is 23.1%, rest of market 1,485 bonds is 76.9%">Property sector: 445 bonds (23.1%). Rest of market: 1,485 bonds (76.9%).</canvas></div>
+    <div class="legend-row" style="justify-content:center;margin-top:12px">
+      <span class="leg-item"><span class="leg-sq" style="background:#1a3a5c"></span>Property sector 23.1%</span>
+      <span class="leg-item"><span class="leg-sq" style="background:#d1d5db"></span>Rest of market 76.9%</span>
+    </div>
+  </div>
+  <div class="chart-box">
+    <p class="chart-title">Market share by outstanding value</p>
+    <p class="chart-sub">Property sector vs. rest of market</p>
+    <div style="position:relative;width:100%;height:190px"><canvas id="valueDonut" role="img" aria-label="Donut chart: Property sector THB 398.7B is 9.6%, rest of market THB 3.74T is 90.4%">Property sector: THB 398.7B (9.6%). Rest of market: THB 3.74T (90.4%).</canvas></div>
+    <div class="legend-row" style="justify-content:center;margin-top:12px">
+      <span class="leg-item"><span class="leg-sq" style="background:#c9a227"></span>Property sector 9.6%</span>
+      <span class="leg-item"><span class="leg-sq" style="background:#d1d5db"></span>Rest of market 90.4%</span>
+    </div>
+  </div>
+</div>
+
+<div class="chart-box section-gap">
+  <p class="chart-title">Maturity profile — outstanding value by year (THB mln)</p>
+  <p class="chart-sub">"Perp." = perpetual bonds maturing 2117–2125, total THB 12,447.70 mln</p>
+  <div class="warn-tag"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Maturity wall: THB 134.9 billion due in 2027</div>
+  <div style="position:relative;width:100%;height:270px"><canvas id="maturityChart" role="img" aria-label="Bar chart: 2026=68,109; 2027=134,878 (peak); 2028=95,825; 2029=57,311; 2030=15,661; 2031=6,937; 2032=5,057; 2033=435; 2034=2,000; Perpetual=12,448 million THB">2026: 68,109M. 2027: 134,878M (peak). 2028: 95,825M. 2029: 57,311M. 2030: 15,661M. 2031: 6,937M. 2032: 5,057M. 2033: 435M. 2034: 2,000M. Perpetual: 12,448M.</canvas></div>
+  <div class="legend-row">
+    <span class="leg-item"><span class="leg-sq" style="background:#1a3a5c"></span>Standard maturity</span>
+    <span class="leg-item"><span class="leg-sq" style="background:#dc2626"></span>Peak year (2027)</span>
+    <span class="leg-item"><span class="leg-sq" style="background:#7c3aed"></span>Perpetual bonds</span>
+  </div>
+</div>
+
+<div class="two-col section-gap">
+  <div class="chart-box">
+    <p class="chart-title">Credit quality distribution</p>
+    <p class="chart-sub">By outstanding value — property sector</p>
+    <div style="position:relative;width:100%;height:180px"><canvas id="igDonut" role="img" aria-label="Donut: Investment Grade 60.9%, Not Rated 36.5%, High Yield 2.6%">Investment Grade: 154 bonds, THB 242.7B, 60.9%. Not Rated: 271 bonds, THB 145.6B, 36.5%. High Yield: 20 bonds, THB 10.4B, 2.6%.</canvas></div>
+    <div style="margin-top:14px">
+      <div class="ig-row"><div style="width:10px;height:10px;border-radius:2px;background:#16a34a;flex-shrink:0"></div><div style="flex:1"><span class="ig-label">Investment grade</span><span class="ig-meta">154 bonds · THB 242.7B · 60.9%</span></div></div>
+      <div class="ig-row"><div style="width:10px;height:10px;border-radius:2px;background:#94a3b8;flex-shrink:0"></div><div style="flex:1"><span class="ig-label">Not rated (NR)</span><span class="ig-meta">271 bonds · THB 145.6B · 36.5%</span></div></div>
+      <div class="ig-row"><div style="width:10px;height:10px;border-radius:2px;background:#ea580c;flex-shrink:0"></div><div style="flex:1"><span class="ig-label">High yield</span><span class="ig-meta">20 bonds · THB 10.4B · 2.6%</span></div></div>
+    </div>
+  </div>
+  <div class="chart-box">
+    <p class="chart-title">Bond rating breakdown</p>
+    <div class="tog-row">
+      <button class="tog-btn active" id="btnVal" onclick="switchRating('value')">By value</button>
+      <button class="tog-btn" id="btnCnt" onclick="switchRating('count')">By count</button>
+    </div>
+    <div style="position:relative;width:100%;height:240px"><canvas id="ratingChart" role="img" aria-label="Bar chart of bond ratings. NR highest value at 145,577M, then A at 84,174M, BBB+ at 61,032M">AA+:25,300M; AA-:5,200M; A:84,174M; A-:31,550M; BBB+:61,032M; BBB:7,712M; BBB-:27,758M; BB+:6,910M; B:3,000M; C:448M; NR:145,577M.</canvas></div>
+    <div class="legend-row">
+      <span class="leg-item"><span class="leg-sq" style="background:#1a3a5c"></span>Investment grade</span>
+      <span class="leg-item"><span class="leg-sq" style="background:#ea580c"></span>High yield</span>
+      <span class="leg-item"><span class="leg-sq" style="background:#94a3b8"></span>Not rated</span>
+    </div>
+  </div>
+</div>
+
+<div class="two-col section-gap">
+  <div class="chart-box">
+    <p class="chart-title">Top 15 issuers — outstanding value</p>
+    <p class="chart-sub">THB million · % of property sector in tooltip</p>
+    <div style="position:relative;width:100%;height:620px"><canvas id="top15Val" role="img" aria-label="Horizontal bar: SIRI leads at THB 45,402M (11.4%), LH 34,000M (8.5%), FPT 30,974M (7.8%)">SIRI:45,402M; LH:34,000M; FPT:30,974M; MQDC:27,098M; CPN:25,800M; AP:23,500M; SPALI:21,950M; WHA:20,700M; MBK:18,000M; SC:16,830M; SPW:12,200M; ORI:12,118M; DTP:8,419M; NOBLE:7,712M; ANAN:6,823M.</canvas></div>
+  </div>
+  <div class="chart-box">
+    <p class="chart-title">Top 15 issuers — number of bonds</p>
+    <p class="chart-sub">Individual bonds outstanding per issuer</p>
+    <div style="position:relative;width:100%;height:620px"><canvas id="top15Cnt" role="img" aria-label="Horizontal bar: FPT leads with 29 bonds, SIRI 22, then MQDC/SASST/RML at 21 each">FPT:29; SIRI:22; MQDC:21; SASST:21; RML:21; ORI:18; STELLA:16; PF:16; PRIN:15; ASW:14; A:14; AP:14; SC:13; MBK:12; SPALI:12.</canvas></div>
+  </div>
+</div>
+
+<div class="chart-box section-gap">
+  <p class="chart-title">Sector market share — top 10 companies by outstanding value</p>
+  <p class="chart-sub">Remaining 45 companies grouped as "Others (45)" · Hover for exact values</p>
+  <div style="display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap">
+    <div style="position:relative;min-width:260px;height:280px;flex:1"><canvas id="pieChart" role="img" aria-label="Pie chart: SIRI 11.4%, LH 8.5%, FPT 7.8%, MQDC 6.8%, CPN 6.5%, AP 5.9%, SPALI 5.5%, WHA 5.2%, MBK 4.5%, SC 4.2%, Others 33.7%">SIRI:11.4%; LH:8.5%; FPT:7.8%; MQDC:6.8%; CPN:6.5%; AP:5.9%; SPALI:5.5%; WHA:5.2%; MBK:4.5%; SC:4.2%; Others:33.7%.</canvas></div>
+    <div id="pieLeg" style="display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:12px;padding-top:16px;flex:1;min-width:200px"></div>
+  </div>
+</div>
+
+<p style="font-size:10px;color:var(--color-text-tertiary);margin-top:20px;padding-top:12px;border-top:0.5px solid var(--color-border-tertiary)">
+  Source: ThaiBMA · Property development sector · 55 companies · 445 bonds · All values in THB millions · Verified sector total: THB 398,661.14 mln · Market total: THB 4,137,574.59 mln
+</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const dk = matchMedia('(prefers-color-scheme: dark)').matches;
+const tc = dk ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.5)';
+const gc = dk ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)';
+Chart.defaults.font.family = "'Inter',system-ui,sans-serif";
+Chart.defaults.font.size = 11;
+
+new Chart(document.getElementById('countDonut'),{type:'doughnut',data:{labels:['Property sector','Rest of market'],datasets:[{data:[445,1485],backgroundColor:['#1a3a5c','#d1d5db'],borderWidth:0,hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: ${Number(c.raw).toLocaleString()} bonds`}}}}});
+
+new Chart(document.getElementById('valueDonut'),{type:'doughnut',data:{labels:['Property sector','Rest of market'],datasets:[{data:[398661.14,3738913.45],backgroundColor:['#c9a227','#d1d5db'],borderWidth:0,hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: THB ${Number(c.raw).toLocaleString('en-US',{maximumFractionDigits:0})} mln`}}}}});
+
+const mLbls=['2026','2027','2028','2029','2030','2031','2032','2033','2034','Perp.'];
+const mVals=[68109.43,134878.41,95824.93,57311.09,15661.14,6936.68,5056.77,435,2000,12447.70];
+new Chart(document.getElementById('maturityChart'),{type:'bar',data:{labels:mLbls,datasets:[{data:mVals,backgroundColor:mLbls.map(y=>y==='2027'?'#dc2626':y==='Perp.'?'#7c3aed':'#1a3a5c'),borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` THB ${Number(c.raw).toLocaleString('en-US',{maximumFractionDigits:0})} mln`}}},scales:{x:{grid:{display:false},ticks:{color:tc}},y:{grid:{color:gc},ticks:{color:tc,callback:v=>`${(v/1000).toFixed(0)}B`}}}}});
+
+new Chart(document.getElementById('igDonut'),{type:'doughnut',data:{labels:['Investment grade','Not rated (NR)','High yield'],datasets:[{data:[242726.21,145577.44,10357.50],backgroundColor:['#16a34a','#94a3b8','#ea580c'],borderWidth:0,hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: THB ${(Number(c.raw)/1000).toFixed(1)}B`}}}}});
+
+const rLbls=['AA+','AA-','A','A-','BBB+','BBB','BBB-','BB+','B','C','NR'];
+const rVals=[25300,5200,84174,31550,61032.31,7712.40,27757.50,6909.80,3000,447.70,145577.44];
+const rCnts=[10,3,50,15,35,9,32,16,3,1,271];
+const rCols=['#1a3a5c','#1a3a5c','#1a3a5c','#1a3a5c','#1a3a5c','#1a3a5c','#1a3a5c','#ea580c','#ea580c','#ea580c','#94a3b8'];
+const rc=new Chart(document.getElementById('ratingChart'),{type:'bar',data:{labels:rLbls,datasets:[{data:rVals,backgroundColor:rCols,borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` THB ${Number(c.raw).toLocaleString('en-US',{maximumFractionDigits:0})} mln`}}},scales:{x:{grid:{display:false},ticks:{color:tc}},y:{grid:{color:gc},ticks:{color:tc,callback:v=>`${(v/1000).toFixed(0)}B`}}}}});
+
+function switchRating(m){
+  document.getElementById('btnVal').classList.toggle('active',m==='value');
+  document.getElementById('btnCnt').classList.toggle('active',m==='count');
+  rc.data.datasets[0].data=m==='value'?rVals:rCnts;
+  if(m==='value'){rc.options.scales.y.ticks.callback=v=>`${(v/1000).toFixed(0)}B`;rc.options.plugins.tooltip.callbacks.label=c=>` THB ${Number(c.raw).toLocaleString('en-US',{maximumFractionDigits:0})} mln`;}
+  else{rc.options.scales.y.ticks.callback=v=>v;rc.options.plugins.tooltip.callbacks.label=c=>` ${c.raw} bonds`;}
+  rc.update();
+}
+
+const vLbls=['ANAN','NOBLE','DTP','ORI','SPW','SC','MBK','WHA','SPALI','AP','CPN','MQDC','FPT','LH','SIRI'];
+const vVals=[6822.60,7712.40,8418.50,12118.30,12200,16830,18000,20700,21950,23500,25800,27097.60,30974,34000,45402.31];
+const vPcts=[1.71,1.93,2.11,3.04,3.06,4.22,4.52,5.19,5.51,5.89,6.47,6.80,7.77,8.53,11.39];
+new Chart(document.getElementById('top15Val'),{type:'bar',indexAxis:'y',data:{labels:vLbls,datasets:[{data:vVals,backgroundColor:vLbls.map((_,i)=>i===14?'#c9a227':'#1a3a5c'),borderRadius:3,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:(c)=>` THB ${Number(c.raw).toLocaleString('en-US',{maximumFractionDigits:0})} mln  (${vPcts[c.dataIndex]}% of sector)`}}},scales:{x:{grid:{color:gc},ticks:{color:tc,callback:v=>`${(v/1000).toFixed(0)}B`}},y:{grid:{display:false},ticks:{color:dk?'rgba(255,255,255,0.8)':'rgba(0,0,0,0.75)',font:{weight:'500',size:11}}}}}});
+
+const cLbls=['SPALI','MBK','SC','AP','A','ASW','PRIN','PF','STELLA','ORI','RML','SASST','MQDC','SIRI','FPT'];
+const cCnts=[12,12,13,14,14,14,15,16,16,18,21,21,21,22,29];
+new Chart(document.getElementById('top15Cnt'),{type:'bar',indexAxis:'y',data:{labels:cLbls,datasets:[{data:cCnts,backgroundColor:cLbls.map((_,i)=>i===14?'#c9a227':'#0e7490'),borderRadius:3,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw} bonds`}}},scales:{x:{grid:{color:gc},ticks:{color:tc},suggestedMax:32},y:{grid:{display:false},ticks:{color:dk?'rgba(255,255,255,0.8)':'rgba(0,0,0,0.75)',font:{weight:'500',size:11}}}}}});
+
+const pLbls=['SIRI','LH','FPT','MQDC','CPN','AP','SPALI','WHA','MBK','SC','Others (45)'];
+const pVals=[45402.31,34000,30974,27097.60,25800,23500,21950,20700,18000,16830,134407.23];
+const pPcts=[11.39,8.53,7.77,6.80,6.47,5.89,5.51,5.19,4.52,4.22,33.71];
+const pCols=['#1a3a5c','#0e7490','#c9a227','#7c3aed','#16a34a','#0891b2','#d97706','#dc2626','#6366f1','#ea580c','#94a3b8'];
+new Chart(document.getElementById('pieChart'),{type:'pie',data:{labels:pLbls,datasets:[{data:pVals,backgroundColor:pCols,borderWidth:1,borderColor:dk?'#111':'#fff',hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: THB ${Number(c.raw).toLocaleString('en-US',{maximumFractionDigits:0})} mln (${pPcts[c.dataIndex]}%)`}}}}});
+
+const pl=document.getElementById('pieLeg');
+pLbls.forEach((l,i)=>{const d=document.createElement('div');d.style.cssText='display:flex;align-items:center;gap:6px';d.innerHTML=`<span style="width:10px;height:10px;border-radius:2px;background:${pCols[i]};flex-shrink:0"></span><span style="font-size:12px;font-weight:500;color:var(--color-text-primary)">${l}</span><span style="font-size:10px;color:var(--color-text-secondary)">${pPcts[i]}%</span>`;pl.appendChild(d);});
+</script>
